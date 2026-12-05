@@ -362,6 +362,32 @@
         100% { box-shadow: 0 0 0 0 rgba(14, 124, 134, 0); }
       }
 
+      /* ---------- NEXT EXAM HERO ---------- */
+      .next-exam {
+        background: var(--teal-bg); border: 1.5px solid var(--accent); border-radius: var(--radius);
+        padding: 22px; margin-bottom: 16px; box-shadow: var(--shadow);
+      }
+      .ne-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .ne-head h2 { margin: 0; font-size: 1.6rem; letter-spacing: -0.01em; }
+      .live-dot {
+        width: 10px; height: 10px; border-radius: 99px; background: var(--danger); flex: none;
+        animation: livePulse 1.6s ease-in-out infinite;
+      }
+      @keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      .live-lab {
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 0.72rem;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+      }
+      .ne-exam-line { margin: 10px 0 0; font-size: 1.05rem; line-height: 1.45; }
+      .ne-exam-line b { font-family: "Sora", sans-serif; font-weight: 700; }
+      .next-exam .countdown { margin-top: 16px; }
+      .next-exam .cd-cell { background: var(--panel); max-width: 150px; padding: 14px 6px 11px; }
+      .next-exam .cd-num { font-size: 2rem; }
+      .next-exam .cd-done { margin-top: 16px; }
+      .top-col.tap { cursor: pointer; }
+      .top-col.tap:hover { border-color: var(--accent); }
+      .top-col.tap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
       /* ---------- HOT TOPIC ---------- */
       .hot-topic {
         background: var(--panel); border: 1.5px solid var(--amber); border-radius: var(--radius);
@@ -431,7 +457,7 @@
         .rocket-wrap { width: 84px; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .flame, .intro-small, .intro-big, .intro-world, .intro-tag, .intro-bar, .intro-bar i, #view-dash.on { animation-duration: 0.01s !important; animation-delay: 0s !important; }
+        .flame, .intro-small, .intro-big, .intro-world, .intro-tag, .intro-bar, .intro-bar i, #view-dash.on, .live-dot { animation-duration: 0.01s !important; animation-delay: 0s !important; }
       }
     </style>
   </head>
@@ -563,8 +589,40 @@
           <button type="button" class="btn btn-ghost logout-btn" id="logout-btn">Logout</button>
         </header>
 
+        <!-- Next Exam hero : next exam + live countdown -->
+        <section class="next-exam" aria-labelledby="next-exam-h">
+          <div class="ne-head">
+            <span class="live-dot" aria-hidden="true"></span>
+            <h2 id="next-exam-h">Next Exam</h2>
+            <span class="live-lab">Live countdown</span>
+          </div>
+          <p class="ne-exam-line"><b>MGT335 Mid Exam — Labour Act 2006</b>, Monday, 7 December 2026, 9:00 AM</p>
+          <div class="countdown" id="countdown" role="timer" aria-label="Live countdown to the exam">
+            <div class="cd-cell"><div class="cd-num" id="cd-d">–</div><div class="cd-lab">Days</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-h">–</div><div class="cd-lab">Hours</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-m">–</div><div class="cd-lab">Minutes</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-s">–</div><div class="cd-lab">Seconds</div></div>
+          </div>
+          <p class="cd-done" id="cd-done" hidden>Exam time! Best of luck, Labib.</p>
+        </section>
+
+        <div class="top-columns" role="group" aria-label="Current selection">
+          <div class="top-col tap" id="tc-col-level" role="button" tabindex="0" title="Tap to see the exam PDF notes" aria-controls="hot-pdfs">
+            <span class="tc-label">Level</span>
+            <span class="tc-value" id="tc-level">Level 4</span>
+          </div>
+          <div class="top-col tap" id="tc-col-exam" role="button" tabindex="0" title="Tap to see the exam PDF notes" aria-controls="hot-pdfs">
+            <span class="tc-label">Exam</span>
+            <span class="tc-value" id="tc-exam">Mid Exam</span>
+          </div>
+          <div class="top-col">
+            <span class="tc-label">Suggestion</span>
+            <span class="tc-value" id="tc-sugg">FIN313 · Suggestion</span>
+          </div>
+        </div>
+
         <!-- Hot Topic : upcoming exam + notes -->
-        <section class="hot-topic" aria-labelledby="hot-h">
+        <section class="hot-topic" id="sec-hottopic" aria-labelledby="hot-h">
           <div class="hot-head">
             <span class="hot-ic" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.8 3.2-.6 4.9-2 6.4C8.7 10.8 8 12.2 8 14a4.5 4.5 0 0 0 9 0c0-1.2-.4-2.2-1-3.2-.5 1-1.2 1.7-2.2 2.1.3-2.9-.4-6.4-1.8-8.9Z"/><path d="M12 21.5A2.8 2.8 0 0 1 9.2 18c0-1.7 1.3-2.4 2.8-4.2 1.5 1.8 2.8 2.5 2.8 4.2A2.8 2.8 0 0 1 12 21.5Z" fill="currentColor" stroke="none"/></svg>
@@ -577,13 +635,6 @@
             <div class="ex-name">MGT335 Mid Exam — Labour Act 2006</div>
             <div class="ex-when">Monday, 7 December 2026, 9:00 AM</div>
           </div>
-          <div class="countdown" id="countdown" role="timer" aria-label="Live countdown to the exam">
-            <div class="cd-cell"><div class="cd-num" id="cd-d">–</div><div class="cd-lab">Days</div></div>
-            <div class="cd-cell"><div class="cd-num" id="cd-h">–</div><div class="cd-lab">Hours</div></div>
-            <div class="cd-cell"><div class="cd-num" id="cd-m">–</div><div class="cd-lab">Minutes</div></div>
-            <div class="cd-cell"><div class="cd-num" id="cd-s">–</div><div class="cd-lab">Seconds</div></div>
-          </div>
-          <p class="cd-done" id="cd-done" hidden>Exam time! Best of luck, Labib.</p>
           <div class="pdf-list" id="hot-pdfs" hidden>
             <div class="pdf-row">
               <span class="pdf-ic" aria-hidden="true">
@@ -627,21 +678,6 @@
             </div>
           </div>
         </section>
-
-        <div class="top-columns" role="group" aria-label="Current selection">
-          <div class="top-col">
-            <span class="tc-label">Level</span>
-            <span class="tc-value" id="tc-level">Level 4</span>
-          </div>
-          <div class="top-col">
-            <span class="tc-label">Exam</span>
-            <span class="tc-value" id="tc-exam">Mid Exam</span>
-          </div>
-          <div class="top-col">
-            <span class="tc-label">Suggestion</span>
-            <span class="tc-value" id="tc-sugg">FIN313 · Suggestion</span>
-          </div>
-        </div>
 
         <div class="welcome-band">
           <h1>Welcome back, Labib 👋</h1>
@@ -1390,11 +1426,32 @@
         var toggle = document.getElementById("hot-toggle");
         var pdfList = document.getElementById("hot-pdfs");
         var arrow = document.getElementById("hot-toggle-arrow");
-        toggle.addEventListener("click", function () {
-          var open = pdfList.hidden;
+        function setPdfOpen(open) {
           pdfList.hidden = !open;
           toggle.setAttribute("aria-expanded", String(open));
           arrow.textContent = open ? "\u25B2" : "\u25BE";
+        }
+        toggle.addEventListener("click", function () {
+          setPdfOpen(pdfList.hidden);
+        });
+
+        /* ---------- Level / Exam columns : tap to reveal the PDF list ---------- */
+        var hotSection = document.getElementById("sec-hottopic");
+        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function goToPdfs() {
+          setPdfOpen(true);
+          hotSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+          hotSection.classList.remove("flash");
+          void hotSection.offsetWidth;
+          hotSection.classList.add("flash");
+        }
+        ["tc-col-level", "tc-col-exam"].forEach(function (id) {
+          var col = document.getElementById(id);
+          if (!col) return;
+          col.addEventListener("click", goToPdfs);
+          col.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goToPdfs(); }
+          });
         });
 
         /* ---------- PDF viewer (Show) ---------- */
