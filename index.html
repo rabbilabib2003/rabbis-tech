@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Rabbi's Tech · Web World Wall</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f1f4f9;
+        --bg-deep: #e6ebf3;
+        --panel: #ffffff;
+        --panel-2: #f6f8fb;
+        --ink: #0e1a2b;
+        --muted: #5b6b82;
+        --line: #d7dfea;
+        --accent: #0e7c86;
+        --accent-ink: #ffffff;
+        --amber: #b45309;
+        --amber-bg: #fdf3e3;
+        --teal-bg: #e2f4f2;
+        --danger: #b3261e;
+        --star: #9db4d0;
+        --shadow: 0 18px 44px rgba(14, 26, 43, 0.12);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #070b14;
+          --bg-deep: #04060c;
+          --panel: #0d1524;
+          --panel-2: #111c31;
+          --ink: #e9eff8;
+          --muted: #93a5bf;
+          --line: #22314d;
+          --accent: #2dd4bf;
+          --accent-ink: #04211d;
+          --amber: #f5b04c;
+          --amber-bg: #2a2113;
+          --teal-bg: #0d2b28;
+          --danger: #ff8a80;
+          --star: #cfe2ff;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Hind Siliguri", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, input, select, textarea { font: inherit; }
+      button, [role="button"], select, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      h1, h2, h3, .display { font-family: "Sora", "Hind Siliguri", sans-serif; }
+      .mono { font-family: "JetBrains Mono", monospace; }
+
+      #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+      .wrap { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 20px 16px 56px; }
+
+      /* ---------- LOGIN ---------- */
+      #view-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; position: relative; z-index: 1; }
+      .login-card {
+        width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--line);
+        border-radius: 20px; box-shadow: var(--shadow); padding: 30px 26px 24px;
+      }
+      .brand-row { display: flex; align-items: center; gap: 12px; }
+      .brand-mark {
+        width: 48px; height: 48px; border-radius: 13px; background: var(--teal-bg);
+        display: flex; align-items: center; justify-content: center; flex: none;
+      }
+      .brand-mark svg { width: 28px; height: 28px; }
+      .login-card h1 { font-size: 1.45rem; margin: 0; letter-spacing: -0.01em; }
+      .brand-lockup { display: flex; flex-direction: column; }
+      .brand-tagline {
+        display: inline-flex; align-items: center; gap: 9px; margin-top: 5px;
+        font-family: "Sora", sans-serif; font-size: 0.68rem; font-weight: 700;
+        letter-spacing: 0.34em; text-transform: uppercase; color: var(--accent);
+      }
+      .brand-tagline::before { content: ""; width: 22px; height: 2px; border-radius: 99px; background: var(--amber); flex: none; }
+      .topbar .brand-tagline { font-size: 0.58rem; margin-top: 3px; }
+      .topbar .brand-tagline::before { width: 16px; }
+      .login-sub { color: var(--muted); margin: 6px 0 0; font-size: 0.95rem; }
+      .login-tag { margin: 16px 0 20px; font-size: 1rem; }
+      .field { margin-bottom: 14px; }
+      .field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+      .field input {
+        width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--line);
+        background: var(--panel-2); color: var(--ink); font-size: 1rem;
+      }
+      .field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+      .pass-row { position: relative; }
+      .pass-row input { padding-right: 76px; }
+      .show-btn {
+        position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+        background: none; border: none; color: var(--accent); font-weight: 600; cursor: pointer;
+        padding: 6px 10px; min-height: 2.25rem;
+      }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: none; cursor: pointer; border-radius: 11px; font-weight: 700;
+        padding: 12px 20px; font-size: 1rem; min-height: 2.75rem;
+      }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); width: 100%; }
+      .btn-primary:active { transform: scale(0.99); }
+      .btn-ghost { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); }
+      .demo-box {
+        margin-top: 18px; background: var(--amber-bg); border: 1px dashed var(--amber);
+        border-radius: 12px; padding: 12px 14px; font-size: 0.92rem;
+      }
+      .demo-box .mono { font-size: 0.88rem; }
+      .login-note { margin-top: 14px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+      .error-msg { display: none; color: var(--danger); font-size: 0.92rem; margin: 0 0 12px; font-weight: 600; }
+      .error-msg.on { display: block; }
+
+      /* ---------- INTRO / ROCKET LAUNCH ---------- */
+      #intro {
+        position: fixed; inset: 0; z-index: 50; display: none; overflow: hidden;
+        background: radial-gradient(120% 90% at 50% 110%, #12303a 0%, #070b14 55%, #04060c 100%);
+        color: #eaf3ff; align-items: center; justify-content: center; flex-direction: column; text-align: center;
+        transition: background 0.45s ease, color 0.45s ease;
+      }
+      #intro.on { display: flex; }
+      #intro.white { background: #ffffff; color: #0e1a2b; }
+      #smoke { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+      .rocket-wrap {
+        position: absolute; left: 0; top: 0; width: 104px; z-index: 2; opacity: 0;
+        will-change: transform; filter: drop-shadow(0 0 18px rgba(45,212,191,.35));
+      }
+      .rocket-wrap svg { width: 100%; display: block; }
+      .flame {
+        width: 26px; height: 46px; margin: -8px auto 0;
+        background: linear-gradient(#fff3c4, #f59e0b 55%, rgba(245,158,11,0));
+        border-radius: 50% 50% 50% 50% / 20% 20% 80% 80%;
+        transform-origin: 50% 0; animation: flick .16s ease-in-out infinite alternate;
+      }
+      @keyframes flick { from { transform: scaleY(.8) scaleX(1); } to { transform: scaleY(1.2) scaleX(.86); } }
+      .intro-text { position: relative; z-index: 3; padding: 0 18px; display: flex; flex-direction: column; align-items: center; }
+      .intro-small, .intro-big, .intro-world, .intro-tag, .intro-bar { opacity: 0; }
+      #intro.white .intro-small { animation: fadeUp .7s .05s both; }
+      #intro.white .intro-big { animation: fadeUp .7s .22s both; }
+      #intro.white .intro-world { animation: fadeUp .7s .4s both; }
+      #intro.white .intro-tag { animation: fadeUp .7s .58s both; }
+      #intro.white .intro-bar { animation: fadeUp .7s .72s both; }
+      .intro-small { letter-spacing: 0.42em; font-size: 0.8rem; color: #0e7c86; margin: 0 0 8px; font-weight: 700; }
+      .intro-big { font-family: "Sora", sans-serif; font-weight: 800; font-size: clamp(2rem, 8vw, 3.6rem); line-height: 1.08; margin: 0; color: #0e1a2b; }
+      .intro-big .grad { color: #0e7c86; }
+      .intro-world {
+        display: flex; align-items: center; justify-content: center; gap: 14px;
+        margin: 14px 0 0; font-family: "Sora", sans-serif; font-size: clamp(0.78rem, 2.6vw, 0.98rem);
+        font-weight: 700; letter-spacing: 0.5em; text-transform: uppercase; color: #0e7c86;
+      }
+      .intro-world::before, .intro-world::after { content: ""; width: min(54px, 13vw); height: 1px; background: rgba(14, 124, 134, 0.5); flex: none; }
+      .intro-world span { transform: translateX(0.25em); }
+      .intro-tag { color: #5b6b82; margin: 12px 0 0; font-size: 1.05rem; }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+      .intro-bar { width: min(300px, 70vw); height: 5px; background: rgba(14,26,43,.12); border-radius: 99px; margin-top: 30px; overflow: hidden; }
+      .intro-bar i { display: block; height: 100%; width: 0; background: #0e7c86; border-radius: 99px; }
+      #intro.white .intro-bar i { animation: load 1.3s .72s ease forwards; }
+      @keyframes load { to { width: 100%; } }
+      .skip-btn {
+        position: absolute; bottom: 26px; right: 22px; z-index: 4; background: rgba(140,160,185,.18);
+        color: inherit; border: 1px solid rgba(140,160,185,.5); border-radius: 99px;
+        padding: 9px 18px; cursor: pointer; font-weight: 600; min-height: 2.5rem;
+      }
+      #intro { transition: background 0.45s ease, color 0.45s ease, transform 0.6s cubic-bezier(.7,0,.3,1), opacity 0.6s ease; }
+      #intro.journey { background: radial-gradient(120% 90% at 50% 110%, #12303a 0%, #070b14 55%, #04060c 100%); color: #eaf3ff; }
+      #intro.swap { transform: translateY(-102%); opacity: 0.35; }
+      #intro .intro-text { transition: opacity 0.5s ease; }
+      #intro.journey .intro-text { opacity: 0; pointer-events: none; }
+      /* ---------- COCKPIT (first-person descent) ---------- */
+      .cockpit-frame {
+        position: absolute; inset: 0; z-index: 3; opacity: 0; pointer-events: none;
+        transition: opacity 0.6s ease;
+      }
+      .cockpit-frame svg { width: 100%; height: 100%; display: block; }
+      #intro.cockpit { background: #04060c; }
+      #intro.cockpit .cockpit-frame { opacity: 1; }
+      #intro.cockpit .intro-text { opacity: 0; pointer-events: none; }
+      .explore-btn {
+        position: absolute; left: 50%; bottom: 92px; z-index: 5;
+        transform: translate(-50%, 18px); opacity: 0; pointer-events: none;
+        transition: opacity 0.5s ease, transform 0.5s ease;
+        background: #2dd4bf; color: #04211d; border: none; border-radius: 99px;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 1.05rem;
+        padding: 15px 34px; cursor: pointer; min-height: 3.25rem;
+        box-shadow: 0 12px 34px rgba(45, 212, 191, 0.4);
+      }
+      .explore-btn.on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); animation: explorePulse 1.7s ease-in-out infinite; }
+      @keyframes explorePulse {
+        0%, 100% { box-shadow: 0 12px 34px rgba(45, 212, 191, 0.35); }
+        50% { box-shadow: 0 12px 48px rgba(45, 212, 191, 0.7); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .explore-btn { animation: none !important; transition: none; }
+        #intro { transition: none; }
+      }
+
+      /* ---------- DASHBOARD ---------- */
+      #view-dash { display: none; }
+      #view-dash.on { display: block; animation: dashIn .6s ease both; }
+      @keyframes dashIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      .topbar {
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        padding: 6px 0 18px;
+      }
+      .topbar .brand-mark { width: 40px; height: 40px; border-radius: 11px; }
+      .topbar .brand-mark svg { width: 23px; height: 23px; }
+      .topbar h2 { font-size: 1.15rem; margin: 0; line-height: 1.15; }
+      .topbar .spacer { flex: 1; }
+      .user-chip {
+        display: flex; align-items: center; gap: 10px; background: var(--panel);
+        border: 1px solid var(--line); border-radius: 99px; padding: 5px 14px 5px 5px;
+      }
+      .avatar {
+        width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+        display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: "Sora", sans-serif; font-size: 0.85rem;
+      }
+      .user-chip .u-name { font-weight: 600; font-size: 0.92rem; line-height: 1.15; }
+      .user-chip .u-id { color: var(--muted); font-size: 0.76rem; }
+      .logout-btn { padding: 9px 16px; font-size: 0.92rem; min-height: 2.5rem; }
+
+      .top-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+      .top-col { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; }
+      .tc-label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+      .tc-value { font-family: "Sora", sans-serif; font-weight: 700; font-size: 1rem; line-height: 1.3; }
+
+      .welcome-band {
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; box-shadow: var(--shadow);
+      }
+      .welcome-band h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 4.5vw, 2.1rem); letter-spacing: -0.01em; }
+      .welcome-band p { margin: 0; color: var(--muted); }
+      .welcome-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .meta-pill { background: var(--panel-2); border: 1px solid var(--line); border-radius: 99px; padding: 6px 13px; font-size: 0.87rem; font-weight: 600; }
+
+      section.block { margin-top: 30px; }
+      .block-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+      .block-head h2 { font-size: 1.25rem; margin: 0; }
+      .block-head p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+      .pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .pack-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+      .pack-card .kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+      @media (prefers-color-scheme: dark) { .pack-card .kicker { color: var(--accent); } }
+      .pack-card h3 { margin: 0 0 8px; font-size: 1.12rem; }
+      .pack-card p { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
+      .pack-card ul { margin: 0; padding-left: 18px; font-size: 0.94rem; }
+      .pack-card li { margin: 4px 0; }
+      .pack-price { font-family: "Sora", sans-serif; font-weight: 800; font-size: 1.7rem; margin: 2px 0 8px; }
+      .pack-price small { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+
+      .flow-steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; font-size: 0.88rem; font-weight: 600; }
+      .flow-steps .fstep { background: var(--panel-2); border: 1px solid var(--line); padding: 7px 13px; border-radius: 99px; }
+      .flow-steps .fstep b { color: var(--accent); }
+      .flow-steps .arr { color: var(--muted); }
+
+      .step-label { font-weight: 700; margin: 18px 0 9px; font-size: 0.98rem; }
+      .step-label span { color: var(--muted); font-weight: 500; font-size: 0.88rem; }
+      .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+      .chip {
+        border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+        border-radius: 11px; padding: 10px 17px; cursor: pointer; font-weight: 600; min-height: 2.75rem;
+      }
+      .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+
+      .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .course-card {
+        text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; cursor: pointer; width: 100%; color: var(--ink);
+      }
+      .course-card:hover { border-color: var(--accent); }
+      .course-card[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+      .course-code { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 1.05rem; color: var(--accent); }
+      @media (prefers-color-scheme: light) { .course-code { color: #0e7c86; } }
+      .course-name { font-weight: 600; margin-top: 5px; font-size: 1rem; line-height: 1.35; }
+      .course-tag { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+      .add-course { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-top: 14px; }
+      .add-course .row { display: flex; gap: 9px; flex-wrap: wrap; }
+      .add-course input {
+        flex: 1 1 150px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+        background: var(--panel-2); color: var(--ink);
+      }
+      .add-course .btn { padding: 10px 18px; }
+
+      .selection-line {
+        margin-top: 18px; background: var(--teal-bg); border-radius: 12px; padding: 13px 16px;
+        font-weight: 600; font-size: 0.98rem;
+      }
+      .selection-line .mono { font-size: 0.9rem; }
+
+      .detail { margin-top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      .detail-head { padding: 18px 20px 0; }
+      .detail-head h3 { margin: 0; font-size: 1.2rem; }
+      .detail-head p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+      .tabs { display: flex; gap: 4px; padding: 14px 14px 0; flex-wrap: wrap; }
+      .tab {
+        border: none; background: var(--panel-2); color: var(--muted); font-weight: 700;
+        padding: 10px 18px; border-radius: 10px 10px 0 0; cursor: pointer; min-height: 2.75rem;
+      }
+      .tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+      .tab-body { padding: 20px; border-top: 1px solid var(--line); }
+      .slot {
+        border: 1.5px dashed var(--line); border-radius: 12px; padding: 16px; margin-bottom: 12px; background: var(--panel-2);
+      }
+      .slot h4 { margin: 0 0 8px; font-size: 0.98rem; }
+      .slot .lines i { display: block; height: 9px; border-radius: 99px; background: var(--line); margin: 7px 0; }
+      .slot .lines i:nth-child(1) { width: 92%; } .slot .lines i:nth-child(2) { width: 74%; } .slot .lines i:nth-child(3) { width: 55%; }
+      .slot p { margin: 8px 0 0; color: var(--muted); font-size: 0.88rem; }
+      .note-item { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; margin-bottom: 9px; font-size: 0.96rem; white-space: pre-wrap; }
+      .note-form { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 6px; }
+      .note-form textarea {
+        flex: 1 1 220px; min-height: 46px; padding: 10px 12px; border-radius: 10px;
+        border: 1px solid var(--line); background: var(--panel); color: var(--ink); resize: vertical;
+      }
+
+      .access-list { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      .access-row { display: flex; align-items: center; gap: 13px; padding: 15px 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+      .access-row:last-child { border-bottom: none; }
+      .access-row .avatar { width: 38px; height: 38px; font-size: 0.9rem; }
+      .access-row .a-name { font-weight: 600; }
+      .access-row .a-sub { color: var(--muted); font-size: 0.85rem; }
+      .role-badge { margin-left: auto; font-size: 0.8rem; font-weight: 700; border-radius: 99px; padding: 5px 12px; background: var(--teal-bg); }
+      .role-badge.wait { background: var(--amber-bg); color: var(--amber); }
+      @media (prefers-color-scheme: light) { .role-badge.wait { color: #92400e; } }
+
+      /* ---------- HUB OPTIONS ---------- */
+      .hub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .hub-card {
+        display: flex; gap: 14px; align-items: flex-start; text-align: left; width: 100%;
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; cursor: pointer; color: var(--ink);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .hub-card:hover { border-color: var(--accent); }
+      .hub-card.featured { grid-column: span 3; background: var(--teal-bg); border-color: var(--accent); }
+      .hub-card.plain { cursor: default; align-items: center; }
+      .hub-card.plain:hover { border-color: var(--line); }
+      .hub-card.plain h3 { margin: 0; color: var(--muted); }
+      @media (max-width: 760px) {
+        .hub-grid { grid-template-columns: 1fr; }
+        .hub-card.featured { grid-column: auto; }
+      }
+      .hub-ic {
+        width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--panel);
+        border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--accent);
+      }
+      .hub-ic svg { width: 24px; height: 24px; }
+      .hub-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+      .hub-card p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+      .hub-go { margin-left: auto; color: var(--accent); font-weight: 800; font-size: 1.2rem; flex: none; line-height: 1.2; }
+      section.flash { animation: flashRing 1.25s ease; border-radius: var(--radius); }
+      @keyframes flashRing {
+        0% { box-shadow: 0 0 0 0 rgba(14, 124, 134, 0); }
+        25% { box-shadow: 0 0 0 3px var(--accent); }
+        100% { box-shadow: 0 0 0 0 rgba(14, 124, 134, 0); }
+      }
+
+      footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+      @media (max-width: 760px) {
+        .pack-grid, .course-grid { grid-template-columns: 1fr; }
+        .top-columns { grid-template-columns: 1fr; gap: 8px; }
+        .user-chip .u-id { display: none; }
+        .rocket-wrap { width: 84px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flame, .intro-small, .intro-big, .intro-world, .intro-tag, .intro-bar, .intro-bar i, #view-dash.on { animation-duration: 0.01s !important; animation-delay: 0s !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="stars" aria-hidden="true"></canvas>
+
+    <!-- ================= LOGIN ================= -->
+    <main id="view-login">
+      <div class="login-card">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5c2.8 2.3 4.2 5.6 4.2 9.3l2.6 3.4c.3.4-.1.9-.6.8l-3-0.4c-.9 1.6-2 2.7-3.2 3.4-1.2-.7-2.3-1.8-3.2-3.4l-3 .4c-.5.1-.9-.4-.6-.8L7.8 11.8C7.8 8.1 9.2 4.8 12 2.5Z" fill="#2dd4bf"/><circle cx="12" cy="9.5" r="2.1" fill="#0d1524"/><path d="M9.5 19.5c.6 1 .4 2-.5 2.5 1.2.3 2.3-.1 3-1 .7.9 1.8 1.3 3 1-.9-.5-1.1-1.5-.5-2.5-.7.5-1.5.8-2.5.8s-1.8-.3-2.5-.8Z" fill="#f5b04c"/></svg>
+          </div>
+          <div class="brand-lockup">
+            <h1>Rabbi's Tech</h1>
+            <span class="brand-tagline">Web World Wall</span>
+            <p class="login-sub">Golam Rabbi Labib · Southeast University</p>
+          </div>
+        </div>
+        <p class="login-tag">Exam er age note khujte ek jaygay — tomar shob course, suggestion ar short note ek wall-e.</p>
+        <p class="error-msg" id="login-error">ID ba password mile nai — niche deya demo login ta try koro.</p>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="login-id">UMS ID</label>
+            <input id="login-id" name="id" type="text" inputmode="numeric" autocomplete="username" value="2024110000350" />
+          </div>
+          <div class="field">
+            <label for="login-pass">Password</label>
+            <div class="pass-row">
+              <input id="login-pass" name="password" type="password" autocomplete="current-password" placeholder="Password dao" />
+              <button type="button" class="show-btn" id="show-pass">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Login kore Rabbi's Tech-e dhuko →</button>
+        </form>
+        <div class="demo-box">
+          <strong>Demo login (structure dekhar jonno):</strong><br />
+          ID: <span class="mono">2024110000350</span> · Password: <span class="mono">techwall</span>
+        </div>
+        <p class="login-note">Eta ekhon structure preview — asol account list ar UMS login tumi bolle porer step-e bosabo.</p>
+      </div>
+    </main>
+
+    <!-- ================= INTRO ANIMATION : ROCKET LAUNCH ================= -->
+    <div id="intro" role="dialog" aria-label="Welcome animation">
+      <canvas id="smoke" aria-hidden="true"></canvas>
+      <div class="rocket-wrap" id="rocket" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5c2.8 2.3 4.2 5.6 4.2 9.3l2.6 3.4c.3.4-.1.9-.6.8l-3-0.4c-.9 1.6-2 2.7-3.2 3.4-1.2-.7-2.3-1.8-3.2-3.4l-3 .4c-.5.1-.9-.4-.6-.8L7.8 11.8C7.8 8.1 9.2 4.8 12 2.5Z" fill="#2dd4bf"/><circle cx="12" cy="9.5" r="2.1" fill="#070b14"/><path d="M9.5 19.5c.6 1 .4 2-.5 2.5 1.2.3 2.3-.1 3-1 .7.9 1.8 1.3 3 1-.9-.5-1.1-1.5-.5-2.5-.7.5-1.5.8-2.5.8s-1.8-.3-2.5-.8Z" fill="#f5b04c"/></svg>
+        <div class="flame"></div>
+      </div>
+      <div class="intro-text">
+        <p class="intro-small">WELCOME TO</p>
+        <h2 class="intro-big">Rabbi's <span class="grad">Tech</span></h2>
+        <p class="intro-world"><span>Web World Wall</span></p>
+        <p class="intro-tag">Tomar exam notes er rocket — shob course, ek jaygay.</p>
+        <div class="intro-bar"><i></i></div>
+      </div>
+      <div class="cockpit-frame" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <linearGradient id="cg-metal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1c2a42"/>
+              <stop offset="0.55" stop-color="#0b1322"/>
+              <stop offset="1" stop-color="#05080f"/>
+            </linearGradient>
+            <linearGradient id="cg-glass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+              <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.02"/>
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Hull: everything except the big front glass -->
+          <path fill="url(#cg-metal)" fill-rule="evenodd" d="M0 0 H1440 V900 H0 Z M268 92 L1172 92 Q1212 92 1224 132 L1332 612 Q1340 655 1296 662 Q720 620 144 662 Q100 655 108 612 L216 132 Q228 92 268 92 Z"/>
+          <!-- Glass sheen -->
+          <path d="M268 92 L1172 92 Q1212 92 1224 132 L1332 612 Q1340 655 1296 662 Q720 620 144 662 Q100 655 108 612 L216 132 Q228 92 268 92 Z" fill="url(#cg-glass)"/>
+          <polygon points="400,92 620,92 330,655 205,655" fill="#ffffff" opacity="0.05"/>
+          <polygon points="700,92 780,92 560,655 470,655" fill="#ffffff" opacity="0.035"/>
+          <!-- Window rim -->
+          <path d="M268 92 L1172 92 Q1212 92 1224 132 L1332 612 Q1340 655 1296 662 Q720 620 144 662 Q100 655 108 612 L216 132 Q228 92 268 92 Z" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="3"/>
+          <path d="M282 108 L1158 108 Q1194 108 1205 144 L1308 600 Q1314 634 1280 641 Q720 600 160 641 Q126 634 132 600 L235 144 Q246 108 282 108 Z" stroke="#9db4d0" stroke-opacity="0.18" stroke-width="2"/>
+          <!-- HUD reticle -->
+          <g stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="2">
+            <circle cx="720" cy="375" r="44"/>
+            <line x1="720" y1="305" x2="720" y2="345"/>
+            <line x1="720" y1="405" x2="720" y2="445"/>
+            <line x1="650" y1="375" x2="690" y2="375"/>
+            <line x1="750" y1="375" x2="790" y2="375"/>
+          </g>
+          <circle cx="720" cy="375" r="4" fill="#2dd4bf" fill-opacity="0.55"/>
+          <!-- Console -->
+          <rect x="400" y="716" width="640" height="118" rx="26" fill="#0a1424" stroke="#22314d" stroke-width="2"/>
+          <rect x="436" y="748" width="150" height="14" rx="7" fill="#2dd4bf" fill-opacity="0.5"/>
+          <rect x="436" y="776" width="96" height="10" rx="5" fill="#9db4d0" fill-opacity="0.35"/>
+          <circle cx="648" cy="762" r="11" fill="#f5b04c"/>
+          <circle cx="692" cy="762" r="11" fill="#2dd4bf"/>
+          <circle cx="736" cy="762" r="11" fill="#9db4d0" fill-opacity="0.6"/>
+          <rect x="792" y="744" width="212" height="34" rx="9" fill="#060d18" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="2"/>
+          <polyline points="806,768 838,754 866,766 898,750 930,762 962,754 992,764" stroke="#2dd4bf" stroke-width="2.5"/>
+          <!-- Yoke -->
+          <path d="M600 900 V838 M840 900 V838 M600 846 Q720 812 840 846" stroke="#22314d" stroke-width="16" stroke-linecap="round"/>
+          <!-- Side grip lights -->
+          <circle cx="86" cy="742" r="9" fill="#2dd4bf" fill-opacity="0.7"/>
+          <circle cx="1354" cy="742" r="9" fill="#f5b04c" fill-opacity="0.8"/>
+        </svg>
+      </div>
+      <button type="button" class="explore-btn" id="explore-btn">Tap to Explore →</button>
+      <button type="button" class="skip-btn" id="skip-intro">Skip →</button>
+    </div>
+
+    <!-- ================= DASHBOARD ================= -->
+    <div id="view-dash">
+      <div class="wrap">
+        <header class="topbar">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5c2.8 2.3 4.2 5.6 4.2 9.3l2.6 3.4c.3.4-.1.9-.6.8l-3-0.4c-.9 1.6-2 2.7-3.2 3.4-1.2-.7-2.3-1.8-3.2-3.4l-3 .4c-.5.1-.9-.4-.6-.8L7.8 11.8C7.8 8.1 9.2 4.8 12 2.5Z" fill="#2dd4bf"/><circle cx="12" cy="9.5" r="2.1" fill="#0d1524"/><path d="M9.5 19.5c.6 1 .4 2-.5 2.5 1.2.3 2.3-.1 3-1 .7.9 1.8 1.3 3 1-.9-.5-1.1-1.5-.5-2.5-.7.5-1.5.8-2.5.8s-1.8-.3-2.5-.8Z" fill="#f5b04c"/></svg>
+          </div>
+          <div class="brand-lockup">
+            <h2>Rabbi's Tech</h2>
+            <span class="brand-tagline">Web World Wall</span>
+          </div>
+          <div class="spacer"></div>
+          <div class="user-chip">
+            <div class="avatar" aria-hidden="true">RL</div>
+            <div>
+              <div class="u-name">Golam Rabbi Labib</div>
+              <div class="u-id mono">ID 2024110000350 · BBA Finance</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost logout-btn" id="logout-btn">Logout</button>
+        </header>
+
+        <div class="top-columns" role="group" aria-label="Current selection">
+          <div class="top-col">
+            <span class="tc-label">Level</span>
+            <span class="tc-value" id="tc-level">Level 4</span>
+          </div>
+          <div class="top-col">
+            <span class="tc-label">Exam</span>
+            <span class="tc-value" id="tc-exam">Mid Exam</span>
+          </div>
+          <div class="top-col">
+            <span class="tc-label">Suggestion</span>
+            <span class="tc-value" id="tc-sugg">FIN313 · Suggestion</span>
+          </div>
+        </div>
+
+        <div class="welcome-band">
+          <h1>Welcome back, Labib 👋</h1>
+          <p>Aj <span id="today-line">—</span>. Level ar exam select kore course er suggestion khule nao.</p>
+          <div class="welcome-meta">
+            <span class="meta-pill">🎓 Southeast University</span>
+            <span class="meta-pill">📚 8th Semester · Fall 2026</span>
+            <span class="meta-pill">💼 Finance Major</span>
+            <span class="meta-pill">🌐 <span class="mono">rabbilabib.tech</span></span>
+          </div>
+        </div>
+
+        <!-- Hub options -->
+        <section class="block" aria-labelledby="hub-h">
+          <div class="block-head">
+            <h2 id="hub-h">Age ekta option select koro</h2>
+            <p>Jeta dorkar setay click korlei oi jaygay niye jabe.</p>
+          </div>
+          <div class="hub-grid">
+            <button type="button" class="hub-card featured" data-goto="wall">
+              <span class="hub-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5 12 4l9.5 5.5L12 15z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M21.5 9.5V15"/></svg>
+              </span>
+              <span>
+                <h3>Exam Preparation</h3>
+                <p>Level, exam ar course onujayi sajano pora — subject er note PDF ekhanei add hobe.</p>
+              </span>
+              <span class="hub-go" aria-hidden="true">→</span>
+            </button>
+            <div class="hub-card plain">
+              <h3>Option One</h3>
+            </div>
+            <div class="hub-card plain">
+              <h3>Option Two</h3>
+            </div>
+            <div class="hub-card plain">
+              <h3>Option Three</h3>
+            </div>
+          </div>
+        </section>
+
+        <!-- GitHub Student Pack answers -->
+        <section class="block" aria-labelledby="pack-h">
+          <div class="block-head">
+            <h2 id="pack-h">Tomar GitHub Student Pack er 2 ta jinish</h2>
+            <p>Jeta jante cheyechile — free domain ar $100 hosting credit er naam:</p>
+          </div>
+          <div class="pack-grid">
+            <article class="pack-card">
+              <p class="kicker">1 · Free Domain</p>
+              <h3>.TECH Domain — GitHub Student Developer Pack diye</h3>
+              <div class="pack-price">Free <small>1 year</small></div>
+              <p>GitHub Student Pack er bhetore <strong>.tech</strong> domain er free offer ache (get.tech / Name.com er maddhome). Tomar domain naam thik hoye geche — <span class="mono">rabbilabib.tech</span> — ei naam-ei claim korte hobe.</p>
+              <ul>
+                <li>GitHub Education → Student Developer Pack kholo</li>
+                <li>Domain section theke <strong>.TECH</strong> offer ta claim koro</li>
+                <li>Chaileh bonus: Namecheap theke free <strong>.me</strong> domain + SSL o pack-e ache</li>
+              </ul>
+            </article>
+            <article class="pack-card">
+              <p class="kicker">2 · Hosting Credit</p>
+              <h3>Microsoft Azure — $100 Student Credit</h3>
+              <div class="pack-price">$100 <small>credit + 25+ free services</small></div>
+              <p>$100 credit ta ashe <strong>Microsoft Azure for Students</strong> theke — GitHub Student Pack diyei pawa jay, card lage na. Ei credit diyei Rabbi's Tech er moto site host kora jabe.</p>
+              <ul>
+                <li>Azure for Students-e university mail diye sign up</li>
+                <li>$100 credit + 12 month free popular services</li>
+                <li>Website host, database, practice project — shob ei credit-e</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- Study Wall flow -->
+        <section class="block" id="sec-wall" aria-labelledby="wall-h">
+          <div class="block-head">
+            <h2 id="wall-h">Study Wall</h2>
+            <p>Level → Exam → Course → Suggestion: ei flow-tei sajano.</p>
+          </div>
+          <div class="flow-steps" aria-hidden="true">
+            <span class="fstep"><b>Step 1</b> · Level</span><span class="arr">→</span>
+            <span class="fstep"><b>Step 2</b> · Exam</span><span class="arr">→</span>
+            <span class="fstep"><b>Step 3</b> · Course</span><span class="arr">→</span>
+            <span class="fstep"><b>Step 4</b> · Suggestion / Note</span>
+          </div>
+
+          <p class="step-label">Step 1 · Level select koro <span>— kon level er pora dekhba</span></p>
+          <div class="chips" id="level-chips" role="group" aria-label="Level">
+            <button type="button" class="chip" data-level="Level 1" aria-pressed="false">Level 1</button>
+            <button type="button" class="chip" data-level="Level 2" aria-pressed="false">Level 2</button>
+            <button type="button" class="chip" data-level="Level 3" aria-pressed="false">Level 3</button>
+            <button type="button" class="chip" data-level="Level 4" aria-pressed="true">Level 4 · Current</button>
+          </div>
+
+          <p class="step-label">Step 2 · Exam select koro <span>— mid naki final er suggestion</span></p>
+          <div class="chips" id="exam-chips" role="group" aria-label="Exam">
+            <button type="button" class="chip" data-exam="Mid Exam" aria-pressed="true">Mid Exam</button>
+            <button type="button" class="chip" data-exam="Final Exam" aria-pressed="false">Final Exam</button>
+          </div>
+
+          <p class="step-label">Step 3 · Course select koro <span>— ekta course e click korlei niche tar wall khulbe</span></p>
+          <div class="course-grid" id="course-grid"></div>
+
+          <form class="add-course" id="add-course-form">
+            <div class="row">
+              <input id="new-code" type="text" placeholder="Course code — jemon FIN420" aria-label="New course code" />
+              <input id="new-name" type="text" placeholder="Course er naam" aria-label="New course name" />
+              <button type="submit" class="btn btn-primary" style="width:auto">+ Course add koro</button>
+            </div>
+          </form>
+
+          <div class="selection-line" id="selection-line" aria-live="polite"></div>
+
+          <div class="detail" id="course-detail">
+            <div class="detail-head">
+              <h3><span class="mono" id="d-code">FIN313</span> · <span id="d-name">Insurance and Risk Management</span></h3>
+              <p id="d-crumb">Level 4 · Mid Exam</p>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Course sections">
+              <button type="button" class="tab" role="tab" data-tab="suggestion" aria-selected="true">⭐ Suggestion</button>
+              <button type="button" class="tab" role="tab" data-tab="shortnote" aria-selected="false">📝 Short Note</button>
+              <button type="button" class="tab" role="tab" data-tab="shortq" aria-selected="false">❓ Short Questions</button>
+              <button type="button" class="tab" role="tab" data-tab="files" aria-selected="false">📂 Files / PDF</button>
+            </div>
+            <div class="tab-body" id="tab-body"></div>
+          </div>
+        </section>
+
+        <!-- Access structure -->
+        <section class="block" aria-labelledby="access-h">
+          <div class="block-head">
+            <h2 id="access-h">Kara dhukte parbe</h2>
+            <p>Account list er structure — kaar kaar access thakbe, tumi list dile ekhane bosabo.</p>
+          </div>
+          <div class="access-list">
+            <div class="access-row">
+              <div class="avatar" aria-hidden="true">RL</div>
+              <div>
+                <div class="a-name">Golam Rabbi Labib</div>
+                <div class="a-sub mono">UMS ID 2024110000350 · Owner</div>
+              </div>
+              <span class="role-badge">Full Access</span>
+            </div>
+            <div class="access-row">
+              <div class="avatar" aria-hidden="true" style="background:var(--panel-2);color:var(--muted);border:1px dashed var(--line)">+</div>
+              <div>
+                <div class="a-name">Member account — 1</div>
+                <div class="a-sub">Naam + ID pore add hobe</div>
+              </div>
+              <span class="role-badge wait">Waiting</span>
+            </div>
+            <div class="access-row">
+              <div class="avatar" aria-hidden="true" style="background:var(--panel-2);color:var(--muted);border:1px dashed var(--line)">+</div>
+              <div>
+                <div class="a-name">Member account — 2</div>
+                <div class="a-sub">Naam + ID pore add hobe</div>
+              </div>
+              <span class="role-badge wait">Waiting</span>
+            </div>
+          </div>
+        </section>
+
+        <footer>Rabbi's Tech — Web World Wall · <span class="mono">rabbilabib.tech</span> · Structure v1 — content, colour ar account list tumi bolle sajiye deya hobe.</footer>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------- Starfield ---------- */
+        var canvas = document.getElementById("stars");
+        var ctx = canvas.getContext("2d");
+        var stars = [], warp = false, W = 0, H = 0;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function sizeStars() {
+          W = canvas.width = window.innerWidth;
+          H = canvas.height = window.innerHeight;
+          stars = [];
+          var n = Math.min(170, Math.floor(W * H / 11000));
+          for (var i = 0; i < n; i++) {
+            stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + 0.3, s: Math.random() * 0.25 + 0.05, tw: Math.random() * Math.PI * 2 });
+          }
+        }
+        function starColor() {
+          return window.matchMedia("(prefers-color-scheme: dark)").matches ? "207,226,255" : "90,120,160";
+        }
+        function drawStars(t) {
+          ctx.clearRect(0, 0, W, H);
+          var col = starColor();
+          for (var i = 0; i < stars.length; i++) {
+            var st = stars[i];
+            var a = 0.35 + 0.3 * Math.sin(t / 900 + st.tw);
+            if (warp) {
+              ctx.strokeStyle = "rgba(" + col + "," + (a + 0.25) + ")";
+              ctx.lineWidth = st.r;
+              ctx.beginPath();
+              ctx.moveTo(st.x, st.y);
+              ctx.lineTo(st.x - st.s * 130, st.y + st.s * 34);
+              ctx.stroke();
+              st.x -= st.s * 9; st.y += st.s * 2.4;
+            } else {
+              ctx.fillStyle = "rgba(" + col + "," + a + ")";
+              ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
+              st.y += st.s * 0.35;
+            }
+            if (st.y > H + 4 || st.x < -160) { st.x = Math.random() * W; st.y = -4; if (warp) { st.x = W + Math.random() * 120; st.y = Math.random() * H; } }
+          }
+          if (!reduced) requestAnimationFrame(drawStars);
+        }
+        sizeStars();
+        window.addEventListener("resize", sizeStars);
+        requestAnimationFrame(drawStars);
+
+        /* ---------- Login ---------- */
+        var loginView = document.getElementById("view-login");
+        var dashView = document.getElementById("view-dash");
+        var intro = document.getElementById("intro");
+        var errorMsg = document.getElementById("login-error");
+        var introTimer = null;
+
+        document.getElementById("show-pass").addEventListener("click", function () {
+          var p = document.getElementById("login-pass");
+          var show = p.type === "password";
+          p.type = show ? "text" : "password";
+          this.textContent = show ? "Hide" : "Show";
+        });
+
+        function finishIntro() {
+          if (introTimer) { clearTimeout(introTimer); introTimer = null; }
+          if (launchRAF) { cancelAnimationFrame(launchRAF); launchRAF = null; }
+          intro.classList.remove("on");
+          intro.classList.remove("white");
+          intro.classList.remove("journey");
+          intro.classList.remove("cockpit");
+          intro.classList.remove("swap");
+          document.getElementById("explore-btn").classList.remove("on");
+          rocketEl.style.opacity = "0";
+          warp = false;
+          loginView.style.display = "none";
+          dashView.classList.add("on");
+          window.scrollTo(0, 0);
+        }
+
+        function swapOut() {
+          if (!intro.classList.contains("on") || intro.classList.contains("swap")) return;
+          if (introTimer) { clearTimeout(introTimer); introTimer = null; }
+          loginView.style.display = "none";
+          dashView.classList.add("on");
+          window.scrollTo(0, 0);
+          intro.classList.add("swap");
+          setTimeout(finishIntro, 640);
+        }
+
+        /* ---------- Rocket launch + smoke ---------- */
+        var smokeCanvas = document.getElementById("smoke");
+        var sctx = smokeCanvas.getContext("2d");
+        var rocketEl = document.getElementById("rocket");
+        var parts = [], launchRAF = null, launchStart = 0, bursting = false;
+        var phase = "launch", cStart = 0, cStars = [], cPlanets = [], cNextPlanet = 0;
+
+        // Soft smoke puff sprite, drawn once and stamped many times.
+        var puff = document.createElement("canvas");
+        puff.width = puff.height = 256;
+        (function makePuff() {
+          var c = puff.getContext("2d");
+          function blob(x, y, r, a) {
+            var g = c.createRadialGradient(x, y, 0, x, y, r);
+            g.addColorStop(0, "rgba(255,255,255," + a + ")");
+            g.addColorStop(0.55, "rgba(243,246,250," + (a * 0.55) + ")");
+            g.addColorStop(1, "rgba(236,241,247,0)");
+            c.fillStyle = g;
+            c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+          }
+          blob(128, 128, 122, 0.85); blob(86, 102, 72, 0.6); blob(170, 106, 76, 0.6);
+          blob(102, 162, 68, 0.55); blob(158, 160, 64, 0.5);
+        })();
+
+        function spawnPuff(x, y, r, grow, vx, vy, life, alpha) {
+          parts.push({ x: x, y: y, r: r, grow: grow, vx: vx, vy: vy, life: life, age: 0, alpha: alpha, rot: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.35 });
+          if (parts.length > 280) parts.splice(0, parts.length - 280);
+        }
+
+        /* ---------- Cockpit descent (first-person, inside the ship) ---------- */
+        function initCockpit() {
+          cStars = [];
+          for (var i = 0; i < 170; i++) {
+            cStars.push({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() * 0.95 + 0.05, px: null, py: null });
+          }
+          cPlanets = [];
+          cNextPlanet = 0.5;
+        }
+
+        function drawEarthAt(cx, cy, r) {
+          var eg = sctx.createRadialGradient(cx - r * 0.3, cy - r * 0.4, r * 0.1, cx, cy, r);
+          eg.addColorStop(0, "#2f86cc"); eg.addColorStop(0.6, "#175488"); eg.addColorStop(1, "#0a2f52");
+          sctx.save();
+          sctx.beginPath(); sctx.arc(cx, cy, r, 0, Math.PI * 2); sctx.clip();
+          sctx.fillStyle = eg;
+          sctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+          sctx.fillStyle = "rgba(45,212,191,0.30)";
+          var blobs = [[-0.45, -0.4, 0.17], [0.12, -0.55, 0.21], [0.5, -0.2, 0.13], [-0.18, -0.05, 0.12], [0.32, 0.18, 0.11], [-0.55, 0.25, 0.1]];
+          var i;
+          for (i = 0; i < blobs.length; i++) {
+            sctx.beginPath();
+            sctx.arc(cx + blobs[i][0] * r, cy + blobs[i][1] * r, blobs[i][2] * r, 0, Math.PI * 2);
+            sctx.fill();
+          }
+          // City-light nodes + links — the tech world waking up below.
+          var nodes = [[-0.5, -0.45], [-0.12, -0.62], [0.3, -0.5], [0.55, -0.25], [-0.28, -0.2], [0.12, -0.28], [0.05, 0.05]];
+          sctx.strokeStyle = "rgba(207,226,255,0.35)";
+          sctx.lineWidth = Math.max(r * 0.004, 0.7);
+          sctx.beginPath();
+          for (i = 0; i < nodes.length; i++) {
+            var nx = cx + nodes[i][0] * r, ny = cy + nodes[i][1] * r;
+            if (i === 0) sctx.moveTo(nx, ny); else sctx.lineTo(nx, ny);
+          }
+          sctx.stroke();
+          sctx.fillStyle = "#f5b04c";
+          for (i = 0; i < nodes.length; i++) {
+            sctx.beginPath();
+            sctx.arc(cx + nodes[i][0] * r, cy + nodes[i][1] * r, Math.max(r * 0.008, 1.2), 0, Math.PI * 2);
+            sctx.fill();
+          }
+          sctx.restore();
+          sctx.strokeStyle = "rgba(96,165,250,0.4)";
+          sctx.lineWidth = Math.max(r * 0.012, 1.5);
+          sctx.beginPath(); sctx.arc(cx, cy, r + Math.max(r * 0.012, 1.5), 0, Math.PI * 2); sctx.stroke();
+        }
+
+        function drawCockpit(now) {
+          var SW = smokeCanvas.width, SH = smokeCanvas.height;
+          var el = (now - cStart) / 1000;
+          var DUR = 5.4;
+          var p = Math.min(el / DUR, 1);
+          var cx = SW / 2, cy = SH / 2;
+          var dt = 1 / 60;
+          var i;
+
+          // Deep space backdrop.
+          var g = sctx.createRadialGradient(cx, cy, 30, cx, cy, Math.max(SW, SH) * 0.75);
+          g.addColorStop(0, "#0a1830"); g.addColorStop(0.55, "#060d1d"); g.addColorStop(1, "#03050a");
+          sctx.fillStyle = g;
+          sctx.fillRect(0, 0, SW, SH);
+
+          var speed = 0.35 + p * 1.5;
+
+          // Star warp — everything streaks outward from the centre of the glass.
+          var spread = Math.min(SW, SH) * 0.55;
+          sctx.lineCap = "round";
+          for (i = 0; i < cStars.length; i++) {
+            var st = cStars[i];
+            st.z -= dt * speed * 0.5;
+            if (st.z <= 0.05) { st.x = Math.random() * 2 - 1; st.y = Math.random() * 2 - 1; st.z = 1; st.px = null; }
+            var sx = cx + (st.x / st.z) * spread;
+            var sy = cy + (st.y / st.z) * spread;
+            if (sx < -60 || sx > SW + 60 || sy < -60 || sy > SH + 60) {
+              st.x = Math.random() * 2 - 1; st.y = Math.random() * 2 - 1; st.z = 1; st.px = null;
+              continue;
+            }
+            var a = Math.min(1 - st.z + 0.25, 1);
+            sctx.strokeStyle = "rgba(207,226,255," + (a * 0.9) + ")";
+            sctx.lineWidth = Math.max((1 - st.z) * 2.4, 0.6);
+            sctx.beginPath();
+            if (st.px !== null) { sctx.moveTo(st.px, st.py); sctx.lineTo(sx, sy); }
+            else { sctx.moveTo(sx, sy); sctx.lineTo(sx + 0.1, sy + 0.1); }
+            sctx.stroke();
+            st.px = sx; st.py = sy;
+          }
+
+          // Earth straight ahead, growing fast as the ship dives at it.
+          var rMin = Math.min(SW, SH) * 0.05;
+          var rMax = Math.hypot(SW, SH) * 0.62;
+          var er = rMin * Math.pow(rMax / rMin, Math.pow(p, 1.3));
+          drawEarthAt(cx, cy + er * 0.06, er);
+
+          // Planets rush past the glass on both sides.
+          if (el > cNextPlanet && p < 0.8) {
+            cNextPlanet = el + 0.55 + Math.random() * 0.8;
+            var cols = [["#e8a04c", "#9c5a1e"], ["#7fd4c1", "#2e7d6e"], ["#d96a4f", "#8f3a26"], ["#a9c6e8", "#5b7ba6"], ["#e6d28a", "#a68d3f"]];
+            var cc = cols[Math.floor(Math.random() * cols.length)];
+            cPlanets.push({ ang: Math.random() * Math.PI * 2, z: 1, base: 16 + Math.random() * 26, c1: cc[0], c2: cc[1], ring: Math.random() < 0.3 });
+          }
+          for (i = cPlanets.length - 1; i >= 0; i--) {
+            var pl = cPlanets[i];
+            pl.z -= dt * speed * 0.55;
+            if (pl.z <= 0.04) { cPlanets.splice(i, 1); continue; }
+            var k = 1 - pl.z;
+            var dist = k * k * Math.max(SW, SH) * 0.85 + er * 0.4;
+            var px = cx + Math.cos(pl.ang) * dist;
+            var py = cy + Math.sin(pl.ang) * dist * 0.82;
+            var pr = pl.base * (0.25 + k * k * 3.2);
+            if (px < -pr * 2 || px > SW + pr * 2 || py < -pr * 2 || py > SH + pr * 2) { cPlanets.splice(i, 1); continue; }
+            var pg = sctx.createRadialGradient(px - pr * 0.35, py - pr * 0.35, pr * 0.1, px, py, pr);
+            pg.addColorStop(0, pl.c1); pg.addColorStop(1, pl.c2);
+            sctx.fillStyle = pg;
+            sctx.beginPath(); sctx.arc(px, py, pr, 0, Math.PI * 2); sctx.fill();
+            if (pl.ring) {
+              sctx.strokeStyle = "rgba(230,220,190,0.55)";
+              sctx.lineWidth = Math.max(pr * 0.12, 1.5);
+              sctx.beginPath(); sctx.ellipse(px, py, pr * 1.7, pr * 0.5, -0.35, 0, Math.PI * 2); sctx.stroke();
+            }
+          }
+
+          // Entering the world — light floods the glass, then the swipe.
+          if (p > 0.9) {
+            sctx.fillStyle = "rgba(240,248,255," + ((p - 0.9) / 0.1) + ")";
+            sctx.fillRect(0, 0, SW, SH);
+          }
+          if (p >= 1) swapOut();
+        }
+
+        function startCockpit() {
+          if (phase !== "await" || !intro.classList.contains("on")) return;
+          if (introTimer) { clearTimeout(introTimer); introTimer = null; }
+          document.getElementById("explore-btn").classList.remove("on");
+          rocketEl.style.opacity = "0";
+          if (reduced) { swapOut(); return; }
+          intro.classList.remove("white");
+          intro.classList.add("cockpit");
+          initCockpit();
+          cStart = performance.now();
+          phase = "cockpit";
+          introTimer = setTimeout(swapOut, 12000);
+        }
+
+        function launchLoop(now) {
+          if (phase === "cockpit") {
+            drawCockpit(now);
+            launchRAF = requestAnimationFrame(launchLoop);
+            return;
+          }
+          if (phase === "await") {
+            sctx.clearRect(0, 0, smokeCanvas.width, smokeCanvas.height);
+            launchRAF = requestAnimationFrame(launchLoop);
+            return;
+          }
+          var t = (now - launchStart) / 1000;
+          var SW = smokeCanvas.width, SH = smokeCanvas.height;
+          var dt = 1 / 60;
+          sctx.clearRect(0, 0, SW, SH);
+
+          // Rocket climbs from below the screen, easing as it rises.
+          var climb = Math.min(t / 2.7, 1);
+          var ease = 1 - Math.pow(1 - climb, 2.2);
+          var half = rocketEl.offsetWidth / 2;
+          var ry = (SH + 140) - ease * (SH + 340);
+          var rx = SW / 2 + Math.sin(t * 2.1) * 10 * (1 - climb);
+          if (climb < 1) {
+            rocketEl.style.opacity = "1";
+            rocketEl.style.transform = "translate(" + (rx - half) + "px," + ry + "px)";
+            // One single smoke column from the nozzle — tight, dense puffs that
+            // stay together and grow bigger the higher the rocket climbs.
+            var ramp = 1 + climb * 1.7;
+            var nozzleY = ry + rocketEl.offsetHeight - 6;
+            for (var k = 0; k < 4; k++) {
+              spawnPuff(
+                rx + (Math.random() - 0.5) * 9, nozzleY + Math.random() * 8,
+                (11 + Math.random() * 15) * ramp, (30 + Math.random() * 34) * ramp,
+                (Math.random() - 0.5) * 10, 64 + Math.random() * 40,
+                2.8 + Math.random() * 1.5, 0.52
+              );
+            }
+          } else {
+            rocketEl.style.opacity = "0";
+          }
+
+          // The same smoke swells outward from the trail until it fills the screen.
+          if (t > 2.45 && t < 3.7) {
+            var spread = 0.14 + (t - 2.45) * 0.5;
+            for (var j = 0; j < 3; j++) {
+              spawnPuff(
+                SW / 2 + (Math.random() - 0.5) * SW * spread, SH * 0.35 + Math.random() * SH * 0.6,
+                42 + Math.random() * 62, 95 + Math.random() * 115,
+                (Math.random() - 0.5) * 12, -6 + Math.random() * 12,
+                1.7 + Math.random(), 0.55
+              );
+            }
+          }
+
+          // Then it bursts open — everything pulls inward and the white shows through.
+          if (t >= 3.7 && !bursting) {
+            bursting = true;
+            intro.classList.add("white");
+          }
+
+          for (var i = parts.length - 1; i >= 0; i--) {
+            var p = parts[i];
+            p.age += dt;
+            if (bursting) {
+              p.r *= 0.9; p.alpha *= 0.88;
+              p.x += (SW / 2 - p.x) * 0.07;
+              p.y += (SH * 0.45 - p.y) * 0.07;
+            } else {
+              p.r += p.grow * dt;
+              p.x += p.vx * dt; p.y += p.vy * dt;
+              p.vx *= 0.99; p.vy *= 0.985; p.rot += p.spin * dt;
+            }
+            var fadeIn = Math.min(p.age / 0.25, 1);
+            var fadeOut = bursting ? 1 : Math.min((p.life - p.age) / 0.7, 1);
+            var a = p.alpha * fadeIn * Math.max(fadeOut, 0);
+            if ((!bursting && p.age >= p.life) || (bursting && (p.r < 2 || a < 0.01))) { parts.splice(i, 1); continue; }
+            sctx.save();
+            sctx.globalAlpha = Math.max(a, 0);
+            sctx.translate(p.x, p.y);
+            sctx.rotate(p.rot);
+            sctx.drawImage(puff, -p.r, -p.r, p.r * 2, p.r * 2);
+            sctx.restore();
+          }
+
+          // Brand reveal done — wait on the white screen for the explore tap.
+          if (t >= 6.1) {
+            phase = "await";
+            document.getElementById("explore-btn").classList.add("on");
+          }
+          launchRAF = requestAnimationFrame(launchLoop);
+        }
+
+        function startLaunch() {
+          smokeCanvas.width = window.innerWidth;
+          smokeCanvas.height = window.innerHeight;
+          parts = []; bursting = false; phase = "launch";
+          intro.classList.remove("white");
+          intro.classList.remove("journey");
+          intro.classList.remove("cockpit");
+          intro.classList.remove("swap");
+          document.getElementById("explore-btn").classList.remove("on");
+          intro.classList.add("on");
+          warp = true;
+          if (reduced) {
+            intro.classList.add("white");
+            introTimer = setTimeout(finishIntro, 600);
+            return;
+          }
+          launchStart = performance.now();
+          launchRAF = requestAnimationFrame(launchLoop);
+          introTimer = setTimeout(swapOut, 20000);
+        }
+
+        document.getElementById("login-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var id = document.getElementById("login-id").value.trim();
+          var pass = document.getElementById("login-pass").value;
+          var ok = (id === "2024110000350" && pass === "techwall") || (id === "2024110000350" && pass.length >= 4);
+          if (!ok) { errorMsg.classList.add("on"); return; }
+          errorMsg.classList.remove("on");
+          startLaunch();
+        });
+        document.getElementById("skip-intro").addEventListener("click", finishIntro);
+        document.getElementById("explore-btn").addEventListener("click", startCockpit);
+
+        document.getElementById("logout-btn").addEventListener("click", function () {
+          dashView.classList.remove("on");
+          loginView.style.display = "";
+          document.getElementById("login-pass").value = "";
+          window.scrollTo(0, 0);
+        });
+
+        /* ---------- Today line (Dhaka) ---------- */
+        try {
+          var fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", weekday: "long", day: "numeric", month: "long", year: "numeric" });
+          document.getElementById("today-line").textContent = fmt.format(new Date());
+        } catch (err) { document.getElementById("today-line").textContent = ""; }
+
+        /* ---------- Study Wall state ---------- */
+        var state = { level: "Level 4", exam: "Mid Exam", course: null, tab: "suggestion" };
+        var courses = [
+          { code: "FIN313", name: "Insurance and Risk Management", tag: "Finance · 2025 data cross-check done" },
+          { code: "FIN314", name: "Financial Performance Analysis", tag: "Finance · Pubali Bank PLC report" },
+          { code: "MGT335", name: "Bangladesh Labour Act 2006", tag: "Management · HA-MEEM Textiles case" }
+        ];
+        var notes = {}; // in-session only: key = code|tab -> [text]
+
+        var grid = document.getElementById("course-grid");
+        function renderCourses() {
+          grid.innerHTML = "";
+          courses.forEach(function (c) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "course-card";
+            b.setAttribute("aria-pressed", state.course && state.course.code === c.code ? "true" : "false");
+            b.innerHTML = '<div class="course-code"></div><div class="course-name"></div><div class="course-tag"></div>';
+            b.querySelector(".course-code").textContent = c.code;
+            b.querySelector(".course-name").textContent = c.name;
+            b.querySelector(".course-tag").textContent = c.tag;
+            b.addEventListener("click", function () {
+              state.course = c;
+              renderCourses();
+              renderDetail();
+              document.getElementById("course-detail").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+            });
+            grid.appendChild(b);
+          });
+        }
+
+        function bindChips(id, key) {
+          var box = document.getElementById(id);
+          box.addEventListener("click", function (e) {
+            var btn = e.target.closest(".chip");
+            if (!btn) return;
+            box.querySelectorAll(".chip").forEach(function (ch) { ch.setAttribute("aria-pressed", "false"); });
+            btn.setAttribute("aria-pressed", "true");
+            state[key] = btn.getAttribute("data-level") || btn.getAttribute("data-exam");
+            renderDetail();
+          });
+        }
+        bindChips("level-chips", "level");
+        bindChips("exam-chips", "exam");
+
+        document.getElementById("add-course-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var code = document.getElementById("new-code").value.trim().toUpperCase();
+          var name = document.getElementById("new-name").value.trim();
+          if (!code || !name) return;
+          var c = { code: code, name: name, tag: "Notun add kora course" };
+          courses.push(c);
+          state.course = c;
+          document.getElementById("new-code").value = "";
+          document.getElementById("new-name").value = "";
+          renderCourses();
+          renderDetail();
+        });
+
+        var tabMeta = {
+          suggestion: { title: "Suggestion", slots: [["Common Suggestion", "Sir er deya common suggestion gulo ekhane point kore bosbe."], ["Chapter-wise Suggestion", "Chapter onujayi vag kore suggestion sajano thakbe."]] },
+          shortnote: { title: "Short Note", slots: [["Short Note", "Exam er age druto revision er jonno choto kore sajano note ekhane thakbe."]] },
+          shortq: { title: "Short Questions", slots: [["Short Questions with Answer", "Short question ar tar short answer jora jora kore sajano thakbe."]] },
+          files: { title: "Files / PDF", slots: [["PDF / File list", "Course er PDF, slide ar hand-note er list ekhane thakbe."]] }
+        };
+
+        document.querySelectorAll(".tab").forEach(function (t) {
+          t.addEventListener("click", function () {
+            document.querySelectorAll(".tab").forEach(function (x) { x.setAttribute("aria-selected", "false"); });
+            t.setAttribute("aria-selected", "true");
+            state.tab = t.getAttribute("data-tab");
+            renderDetail();
+          });
+        });
+
+        function renderDetail() {
+          var c = state.course || courses[0];
+          state.course = c;
+          document.getElementById("d-code").textContent = c.code;
+          document.getElementById("d-name").textContent = c.name;
+          var crumb = state.level + " · " + state.exam;
+          document.getElementById("d-crumb").textContent = crumb;
+          document.getElementById("tc-level").textContent = state.level;
+          document.getElementById("tc-exam").textContent = state.exam;
+          document.getElementById("tc-sugg").textContent = c.code + " · " + tabMeta[state.tab].title;
+          document.getElementById("selection-line").innerHTML =
+            "Selected: <span class='mono'></span>";
+          document.querySelector("#selection-line .mono").textContent = state.level + " → " + state.exam + " → " + c.code + " → " + tabMeta[state.tab].title;
+
+          var body = document.getElementById("tab-body");
+          body.innerHTML = "";
+          tabMeta[state.tab].slots.forEach(function (s) {
+            var d = document.createElement("div");
+            d.className = "slot";
+            d.innerHTML = "<h4></h4><div class='lines' aria-hidden='true'><i></i><i></i><i></i></div><p></p>";
+            d.querySelector("h4").textContent = s[0];
+            d.querySelector("p").textContent = s[1] + " Content tumi dile ekhane bosiye dibo.";
+            body.appendChild(d);
+          });
+
+          var key = c.code + "|" + state.tab;
+          (notes[key] || []).forEach(function (n) {
+            var item = document.createElement("div");
+            item.className = "note-item";
+            item.textContent = n;
+            body.appendChild(item);
+          });
+
+          var form = document.createElement("form");
+          form.className = "note-form";
+          form.innerHTML = "<textarea placeholder='Ekhane ekta note likhe dekho — structure test er jonno' aria-label='Quick note'></textarea>" +
+            "<button type='submit' class='btn btn-primary' style='width:auto'>Note add koro</button>";
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var v = form.querySelector("textarea").value.trim();
+            if (!v) return;
+            if (!notes[key]) notes[key] = [];
+            notes[key].push(v);
+            renderDetail();
+          });
+          body.appendChild(form);
+        }
+
+        /* ---------- Hub options ---------- */
+        document.querySelectorAll(".hub-card[data-goto]").forEach(function (card) {
+          card.addEventListener("click", function () {
+            var el = document.getElementById("sec-" + card.getAttribute("data-goto"));
+            if (!el) return;
+            el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+            el.classList.remove("flash");
+            void el.offsetWidth;
+            el.classList.add("flash");
+          });
+        });
+
+        state.course = courses[0];
+        renderCourses();
+        renderDetail();
+      })();
+    </script>
+  </body>
+</html>
